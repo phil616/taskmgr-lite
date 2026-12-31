@@ -1,0 +1,48 @@
+name: Build Taskmgr Lite
+description: Test, build and package the local desktop app on a native runner.
+inputs:
+  platform:
+    description: Platform argument for scripts/package.sh
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install GPUI dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          pkg-config libfontconfig1-dev libfreetype6-dev libxcb1-dev \
+          libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev fonts-noto-cjk
+    - name: Select the pinned Rust toolchain
+      shell: bash
+      run: rustup show active-toolchain
+    - name: Check formatting and lint
+      shell: bash
+      run: |
+        cargo fmt --all -- --check
+        cargo clippy --locked --all-targets -- -D warnings
+    - name: Test storage and GPUI workflows
+      shell: bash
+      run: cargo test --locked
+    - name: Build desktop executable
+      shell: bash
+      run: cargo build --release --locked
+    - name: Check executable startup
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        $app = Start-Process .\target\release\taskmgr-lite.exe -ArgumentList '--version' -Wait -PassThru
+        if ($app.ExitCode -ne 0) { throw "Startup failed with exit code $($app.ExitCode)" }
+    - name: Check executable version
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        version=$(awk -F '"' '/^version = / {print $2; exit}' Cargo.toml)
+        test "$(target/release/taskmgr-lite --version)" = "taskmgr-lite $version"
+    - name: Package
+      shell: bash
+      env:
+        PLATFORM: ${{ inputs.platform }}
+      run: bash scripts/package.sh "$PLATFORM"

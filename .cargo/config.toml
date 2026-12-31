@@ -1,0 +1,5 @@
+# Some MinGW binutils releases relocate TLS offsets as absolute addresses,
+# preventing Rust programs from starting when the image is rebased.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes"]

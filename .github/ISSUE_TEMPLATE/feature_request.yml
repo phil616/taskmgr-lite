@@ -1,0 +1,19 @@
+name: 功能建议
+description: 提出与本地任务管理有关的需求
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景
+      description: 你想完成什么任务？目前遇到了什么困难？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的操作流程
+      description: 请说明期望的操作、结果，以及对现有数据或离线使用的影响。
+    validations:
+      required: true

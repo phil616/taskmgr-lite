@@ -1,0 +1,40 @@
+[package]
+name = "taskmgr-lite"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "Local desktop tasks, Markdown todos, timers and certificates with GPUI and SQLite"
+repository = "https://github.com/phil616/taskmgr-lite"
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+gpui = "0.3"
+gpui-kit = "=1.2.0"
+jiff = "1"
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "rustls-tls"] }
+pgp = { version = "0.23.1", default-features = false }
+rusqlite = { version = "0.44", features = ["bundled", "chrono", "uuid", "fallible_uint"] }
+rust_decimal = { version = "1", default-features = false, features = ["std", "serde-float", "serde-arbitrary-precision"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tempfile = "3"
+uuid = { version = "1", features = ["v4", "serde"] }
+x509-parser = "0.18"
+
+[dev-dependencies]
+gpui-kit = { version = "=1.2.0", features = ["test-support"] }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = "symbols"
+
+[build-dependencies]
+cc = "1"
+embed-resource = "3"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Taskmgr Lite
+Name[zh_CN]=任务管理器 Lite
+Comment=Track tasks, timers, projects and certificates locally
+Comment[zh_CN]=在本机管理任务、计时、项目和证书
+Exec=taskmgr-lite
+Icon=io.github.phil616.TaskmgrLite
+StartupWMClass=io.github.phil616.TaskmgrLite
+Terminal=false
+Categories=Office;ProjectManagement;

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.der binary
+*.gpg binary
+Cargo.lock linguist-generated=true
+*.icns binary

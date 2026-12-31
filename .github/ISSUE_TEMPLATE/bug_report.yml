@@ -1,0 +1,42 @@
+name: 缺陷报告
+description: 报告本地桌面应用中的问题
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请使用示例数据复现。请勿上传真实数据库、备份、证书或含个人信息的截图。
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本或 Git 提交号
+      description: 设置页底部显示应用版本。
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 操作系统
+      options:
+        - Windows
+        - macOS
+        - Linux (X11)
+        - Linux (Wayland)
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请说明从哪个页面开始、执行了哪些操作、是否使用了自定义数据库路径。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 期望结果和实际结果
+      description: 如有报错，请粘贴去除个人信息后的完整内容。
+    validations:
+      required: true
