@@ -1,3 +1,7 @@
+# Keep the standalone Windows download independent of the VC++ redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
 # Some MinGW binutils releases relocate TLS offsets as absolute addresses,
 # preventing Rust programs from starting when the image is rebased.
 [target.x86_64-pc-windows-gnu]

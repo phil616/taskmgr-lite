@@ -162,7 +162,9 @@ Linux 压缩包包含可执行文件及可选的桌面入口和图标，目录�
 
 ### 发布新版本
 
-[Desktop](https://github.com/phil616/taskmgr-lite/actions/workflows/desktop.yml) 检查 `main`、合并请求和合并队列中的 Linux、Windows、macOS 构建。发布前同步更新 `Cargo.toml`、`Cargo.lock` 和 [CHANGELOG.md](CHANGELOG.md)，以 `## v主版本.次版本.修订号` 作为更新记录标题。
+[Desktop](https://github.com/phil616/taskmgr-lite/actions/workflows/desktop.yml) 自动检查 `main`、合并请求和合并队列中的 Linux x64 和 Windows x64 构建。如需测试 Apple 芯片版，在 [macOS 工作流](https://github.com/phil616/taskmgr-lite/actions/workflows/macos.yml) 中手动选择 **Run workflow**，构建完成后可从该次运行下载应用包。
+
+发布前同步更新 `Cargo.toml`、`Cargo.lock` 和 [CHANGELOG.md](CHANGELOG.md)，以 `## v主版本.次版本.修订号` 作为更新记录标题。
 
 在测试通过的提交上创建并推送同名版本标签。[Release](https://github.com/phil616/taskmgr-lite/actions/workflows/release.yml) 会核对标签，原生构建 Windows x64 和 Linux x64 版本，生成构建来源证明，再核对 GitHub 草稿中的附件和 SHA-256，最后公开发布。若已有同名草稿，先检查标签和附件，工作流会拒绝覆盖。
 
